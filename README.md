@@ -68,12 +68,13 @@ The suite covers generation determinism, heat spread/decay, pathfinding, the tur
 ```ts
 import { init, saveGame, loadGame, replay, replayRun } from './core';
 
-const handle = init(seed);          // GameHandle
-handle.init(seed);                  // -> RenderState
+const handle = init(seed);          // GameHandle (state generated from seed)
 handle.step('up');                  // or { dx, dy }; -> TurnResult
-handle.renderState();               // RenderState (heatGrid, suggestedPath, ...)
-handle.dispose();
+const state = handle.renderState(); // RenderState (heatGrid, suggestedPath, ...)
+handle.dispose();                   // release the handle
 ```
+
+`handle.init(newSeed)` is available to re-initialize the same handle with a fresh seed (it returns the new `RenderState`); it is not needed for the normal flow.
 
 To wrap as a plugin:
 

@@ -44,4 +44,4 @@ Keep src/core pure TypeScript with no DOM/canvas imports; UI imports core via a 
 - [x] 15. Wire src/core and src/ui into src/main.ts so the browser page renders the EmberQuest canvas and routes keyboard input to step().
 - [x] 16. Update index.html title/body and remove or repurpose the unused Vite starter assets (hero/counter) so the page presents the game.
 - [x] 17. Clean up turn.ts damage accounting so reported damage matches applied damage in one place.
-- [ ] 18. Fix the README plugin example to show the real init/step/renderState/dispose flow without the redundant handle.init(seed).
+- [x] 18. Fix the README plugin example to show the real init/step/renderState/dispose flow without the redundant handle.init(seed).
