@@ -29,7 +29,7 @@ Keep src/core pure TypeScript with no DOM/canvas imports; UI imports core via a 
 ## Steps
 - [x] 1. npm create vite@latest emberquest -- --template vanilla-ts && cd emberquest && npm i -D vitest && npm test -- --run
 - [x] 2. Add src/core/types.ts and a failing Vitest test for GameState, Tile, and Ember
-- [ ] 3. Implement seeded dungeon generation in src/core/generate.ts and test deterministic layouts
+- [x] 3. Implement seeded dungeon generation in src/core/generate.ts and test deterministic layouts
 - [ ] 4. Implement ember ignition and heat spread in src/core/heat.ts and test adjacency/decay rules
 - [ ] 5. Implement heat-aware pathfinding in src/core/path.ts and test hot-tile avoidance
 - [ ] 6. Implement turn loop and combat resolution in src/core/turn.ts and test deterministic outcomes

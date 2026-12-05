@@ -1,1 +1,3 @@
 - 2026-12-05 05:28 Step 1 done: Scaffolded Vite vanilla-ts project at repo root (emberquest/ subfolder flattened into project root), restored the original .gitignore, installed deps and vitest, added a smoke test, and verified `npm test -- --run` passes.
+- 2026-12-05 05:29 Step 2 done: Added src/core/types.ts (TILE_TYPES, GAME_STATUSES, Tile, Ember, Player, GameState) and src/core/types.test.ts; test failed first (missing module) then passed after implementation. 3 tests green.
+- 2026-12-05 01:29 Step 3 done: Added src/core/generate.ts (seeded mulberry32 RNG, room placement, L-shaped corridors, start/exit, hot tiles, embers) and generate.test.ts; 5 new tests green, 9 total.
