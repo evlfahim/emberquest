@@ -41,7 +41,7 @@ Keep src/core pure TypeScript with no DOM/canvas imports; UI imports core via a 
 - [x] 12. Add heat overlay, colorblind palette, and reduced-motion mode in src/ui/render.ts
 - [x] 13. Run full test suite and production build: npm test -- --run && npm run build
 - [x] 14. Write README.md with how to run locally, how to test, controls, and how to package src/core as a plugin
-- [ ] 15. Wire src/core and src/ui into src/main.ts so the browser page renders the EmberQuest canvas and routes keyboard input to step().
+- [x] 15. Wire src/core and src/ui into src/main.ts so the browser page renders the EmberQuest canvas and routes keyboard input to step().
 - [ ] 16. Update index.html title/body and remove or repurpose the unused Vite starter assets (hero/counter) so the page presents the game.
 - [ ] 17. Clean up turn.ts damage accounting so reported damage matches applied damage in one place.
 - [ ] 18. Fix the README plugin example to show the real init/step/renderState/dispose flow without the redundant handle.init(seed).

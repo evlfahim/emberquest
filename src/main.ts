@@ -1,60 +1,99 @@
-import './style.css'
-import heroImg from './assets/hero.png'
-import typescriptLogo from './assets/typescript.svg'
-import viteLogo from './assets/vite.svg'
-import { setupCounter } from './counter.ts'
+import './style.css';
+import { init } from './core/index';
+import { renderToCanvas, prefersReducedMotion } from './ui/render';
+import { attachKeyboard, reroutePrompt } from './ui/input';
+import type { StepInput } from './core/index';
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-<section id="center">
-  <div class="hero">
-    <img src="${heroImg}" class="base" width="170" height="179">
-    <img src="${typescriptLogo}" class="framework" alt="TypeScript logo"/>
-    <img src="${viteLogo}" class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/main.ts</code> and save to test <code>HMR</code></p>
-  </div>
-  <button id="counter" type="button" class="counter"></button>
-</section>
+const SEED = Number(new URLSearchParams(location.search).get('seed') ?? 1337);
 
-<div class="ticks"></div>
+const app = document.querySelector<HTMLDivElement>('#app');
+if (!app) throw new Error('#app missing');
 
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank">
-          <img class="logo" src="${viteLogo}" alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://www.typescriptlang.org" target="_blank">
-          <img class="button-icon" src="${typescriptLogo}" alt="">
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
-      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
-      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
-      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
-    </ul>
-  </div>
-</section>
+app.innerHTML = `
+  <main class="eq-shell">
+    <header class="eq-header">
+      <h1>EmberQuest</h1>
+      <p class="eq-tagline">Every ember ignites and heats the map — reroute, gamble, survive.</p>
+    </header>
+    <div class="eq-stage">
+      <canvas id="eq-canvas" width="640" height="480" aria-label="EmberQuest dungeon map"></canvas>
+      <div class="eq-side">
+        <div id="eq-prompt" class="eq-prompt" role="status" aria-live="polite"></div>
+        <div id="eq-log" class="eq-log" aria-live="polite"></div>
+        <div class="eq-controls">
+          <h2>Controls</h2>
+          <ul>
+            <li><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
+            <li><kbd>Space</kbd> / <kbd>Enter</kbd> wait a turn</li>
+            <li><kbd>R</kbd> new run (re-seed)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+`;
 
-<div class="ticks"></div>
-<section id="spacer"></section>
-`
+const canvas = document.getElementById('eq-canvas') as HTMLCanvasElement;
+const promptEl = document.getElementById('eq-prompt') as HTMLDivElement;
+const logEl = document.getElementById('eq-log') as HTMLDivElement;
 
-setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
+const reducedMotion = prefersReducedMotion();
+let handle = init(SEED);
+let lastDir: { dx: number; dy: number } | null = null;
+let logLines: string[] = [];
+
+function log(msg: string) {
+  logLines = [msg, ...logLines].slice(0, 6);
+  logEl.textContent = logLines.join('\n');
+}
+
+function draw(time = 0) {
+  const state = handle.renderState();
+  renderToCanvas(canvas, state, { reducedMotion, time });
+  const prompt = reroutePrompt(state, lastDir);
+  promptEl.textContent = prompt.show ? `⚠ ${prompt.reason}` : '';
+  promptEl.classList.toggle('show', prompt.show);
+}
+
+function doStep(input: StepInput) {
+  if (handle.renderState().status === 'won' || handle.renderState().status === 'lost') return;
+  const result = handle.step(input);
+  const dir = typeof input === 'string'
+    ? { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], wait: [0, 0] }[input]
+    : [input.dx, input.dy];
+  lastDir = dir ? { dx: dir[0], dy: dir[1] } : null;
+  const parts: string[] = [];
+  if (result.moved) parts.push('moved');
+  if (result.damage > 0) parts.push(`took ${result.damage} dmg`);
+  if (result.reason !== 'moved' && result.reason !== 'wait') parts.push(result.reason);
+  log(parts.length ? `Turn ${result.turn}: ${parts.join(', ')}` : `Turn ${result.turn}`);
+  draw(performance.now());
+}
+
+const detach = attachKeyboard(document, (input) => doStep(input));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() === 'r') {
+    handle.dispose();
+    const seed = Math.floor(Math.random() * 1e9);
+    handle = init(seed);
+    lastDir = null;
+    logLines = [];
+    log(`New run — seed ${seed}`);
+    draw(performance.now());
+  }
+});
+
+let raf = 0;
+function loop(t: number) {
+  if (!reducedMotion) draw(t);
+  raf = requestAnimationFrame(loop);
+}
+draw(0);
+if (!reducedMotion) raf = requestAnimationFrame(loop);
+
+window.addEventListener('beforeunload', () => {
+  cancelAnimationFrame(raf);
+  detach();
+  handle.dispose();
+});

@@ -294,3 +294,26 @@ code {
     border-right-color: var(--border);
   }
 }
+
+/* EmberQuest */
+.eq-shell { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+.eq-header h1 { font-size: 40px; letter-spacing: -1px; margin: 0 0 4px; color: #f2f2f2; }
+.eq-tagline { color: #9ca3af; margin: 0 0 16px; }
+.eq-stage { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+#eq-canvas { background: #14141f; border: 1px solid #2e303a; border-radius: 8px; image-rendering: pixelated; }
+.eq-side { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 12px; }
+.eq-prompt { min-height: 28px; padding: 8px 10px; border-radius: 6px; background: #2a1f14; color: #f5c98a; border: 1px solid #4a3520; font-size: 14px; }
+.eq-prompt:not(.show) { background: transparent; border-color: transparent; color: transparent; }
+.eq-log { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; color: #9ca3af; background: #1a1b22; border: 1px solid #2e303a; border-radius: 6px; padding: 10px; min-height: 90px; }
+.eq-controls h2 { font-size: 14px; color: #e8e8e8; margin: 0 0 6px; }
+.eq-controls ul { list-style: none; padding: 0; margin: 0; font-size: 13px; color: #9ca3af; }
+.eq-controls li { margin: 4px 0; }
+.eq-controls kbd { background: #2e303a; border: 1px solid #3a3a4a; border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; font-family: ui-monospace, monospace; font-size: 11px; color: #e8e8e8; margin-right: 2px; }
+@media (prefers-color-scheme: light) {
+  .eq-header h1 { color: #1a1a24; }
+  .eq-tagline { color: #555; }
+  .eq-log { background: #f4f3ec; color: #444; border-color: #ddd; }
+  .eq-controls h2 { color: #1a1a24; }
+  .eq-controls ul { color: #555; }
+  .eq-controls kbd { background: #e5e4e7; color: #1a1a24; border-color: #ccc; }
+}
