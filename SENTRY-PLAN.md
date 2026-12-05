@@ -27,7 +27,7 @@ TypeScript + Vite + plain Canvas/DOM UI + Vitest; Node only for build/test, no p
 Keep src/core pure TypeScript with no DOM/canvas imports; UI imports core via a small adapter. To wrap as a plugin, export init(seed), step(input), renderState(), and dispose() from src/core, then ship a thin browser/Node adapter that maps host input to step() and renders renderState().
 
 ## Steps
-- [ ] 1. npm create vite@latest emberquest -- --template vanilla-ts && cd emberquest && npm i -D vitest && npm test -- --run
+- [x] 1. npm create vite@latest emberquest -- --template vanilla-ts && cd emberquest && npm i -D vitest && npm test -- --run
 - [ ] 2. Add src/core/types.ts and a failing Vitest test for GameState, Tile, and Ember
 - [ ] 3. Implement seeded dungeon generation in src/core/generate.ts and test deterministic layouts
 - [ ] 4. Implement ember ignition and heat spread in src/core/heat.ts and test adjacency/decay rules
