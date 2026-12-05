@@ -55,20 +55,19 @@ export function step(state: GameState, dx: number, dy: number): TurnResult {
   p.x = nx; p.y = ny;
   state.turn++;
 
-  // stamina cost
+  // stamina cost (exhaustion costs 2 HP, folded into total damage)
   let exhausted = false;
   if (p.stamina > 0) {
     p.stamina -= 1;
   } else {
     exhausted = true;
-    p.hp = Math.max(0, p.hp - 2);
   }
 
   const heat = target!.heat;
   const heatDmg = heat >= HEAT_DAMAGE_THRESHOLD ? heat - 2 : 0;
   const flare = emberFlareDamage(state);
   const dmg = heatDmg + flare + (exhausted ? 2 : 0);
-  p.hp = Math.max(0, p.hp - (heatDmg + flare));
+  p.hp = Math.max(0, p.hp - dmg);
 
   advanceHeat(state);
 
