@@ -48,7 +48,7 @@ describe('save/load', () => {
   it('replay matches live stepping', () => {
     const s = generate(5);
     const inputs = ['right', 'down', 'left', 'down'] as const;
-    for (const i of inputs) step(s, i === 'right' ? 1 : i === 'left' ? -1 : 0, i === 'down' ? 1 : i === 'up' ? -1 : 0);
+    for (const i of [...inputs] as string[]) step(s, i === 'right' ? 1 : i === 'left' ? -1 : 0, i === 'down' ? 1 : i === 'up' ? -1 : 0);
     const replayed = replay(5, [...inputs]);
     expect(replayed.player).toEqual(s.player);
     expect(replayed.turn).toBe(s.turn);
