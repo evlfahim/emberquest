@@ -33,7 +33,7 @@ Keep src/core pure TypeScript with no DOM/canvas imports; UI imports core via a 
 - [x] 4. Implement ember ignition and heat spread in src/core/heat.ts and test adjacency/decay rules
 - [x] 5. Implement heat-aware pathfinding in src/core/path.ts and test hot-tile avoidance
 - [x] 6. Implement turn loop and combat resolution in src/core/turn.ts and test deterministic outcomes
-- [ ] 7. Add src/core/index.ts public API and test init/step/renderState/dispose
+- [x] 7. Add src/core/index.ts public API and test init/step/renderState/dispose
 - [ ] 8. Build Canvas UI in src/ui/render.ts that only reads core state and test a smoke render
 - [ ] 9. Add keyboard input and rerouting prompts in src/ui/input.ts and test command mapping
 - [ ] 10. Add run loop, loot, boss, and heat-risk rooms in src/core/run.ts with tests
