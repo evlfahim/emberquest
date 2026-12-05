@@ -77,7 +77,7 @@ export function generate(seed: number, opts: GenerateOptions = {}): GameState {
 
   // embers: random floor/hot tiles
   const embers: Ember[] = [];
-  const emberSpots = tiles.filter(t => (t.type === 'floor' || t.type === 'hot') && t.type !== 'start' && t.type !== 'exit');
+  const emberSpots = tiles.filter(t => t.type === 'floor' || t.type === 'hot');
   for (let i = 0; i < emberCount && emberSpots.length > 0; i++) {
     const t = emberSpots[Math.floor(rand() * emberSpots.length)];
     embers.push({ id: i, x: t.x, y: t.y, intensity: 2 + Math.floor(rand() * 3) });

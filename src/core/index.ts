@@ -3,6 +3,7 @@ import { generate } from './generate';
 import { step as turnStep, type TurnResult } from './turn';
 import { pathToExit } from './path';
 import { heatAt } from './heat';
+import { tileAt } from './generate';
 
 export interface RenderState {
   seed: number;
@@ -13,6 +14,7 @@ export interface RenderState {
   player: { x: number; y: number; hp: number; maxHp: number; stamina: number; maxStamina: number };
   embers: { id: number; x: number; y: number; intensity: number }[];
   heatGrid: number[][];
+  tileTypes: string[][];
   exit: { x: number; y: number } | null;
   suggestedPath: { x: number; y: number }[];
 }
@@ -59,10 +61,16 @@ export function init(seed: number): GameHandle {
     const exit = s.tiles.find(t => t.type === 'exit') ?? null;
     const path = pathToExit(s);
     const heatGrid: number[][] = [];
+    const tileTypes: string[][] = [];
     for (let y = 0; y < s.height; y++) {
       const row: number[] = [];
-      for (let x = 0; x < s.width; x++) row.push(heatAt(s, x, y));
+      const trow: string[] = [];
+      for (let x = 0; x < s.width; x++) {
+        row.push(heatAt(s, x, y));
+        trow.push(tileAt(s, x, y)?.type ?? 'wall');
+      }
       heatGrid.push(row);
+      tileTypes.push(trow);
     }
     return {
       seed: s.seed,
@@ -73,6 +81,7 @@ export function init(seed: number): GameHandle {
       player: { ...s.player },
       embers: s.embers.map(e => ({ ...e })),
       heatGrid,
+      tileTypes,
       exit: exit ? { x: exit.x, y: exit.y } : null,
       suggestedPath: path ? path.path : [],
     };
