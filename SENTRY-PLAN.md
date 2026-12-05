@@ -31,7 +31,7 @@ Keep src/core pure TypeScript with no DOM/canvas imports; UI imports core via a 
 - [x] 2. Add src/core/types.ts and a failing Vitest test for GameState, Tile, and Ember
 - [x] 3. Implement seeded dungeon generation in src/core/generate.ts and test deterministic layouts
 - [x] 4. Implement ember ignition and heat spread in src/core/heat.ts and test adjacency/decay rules
-- [ ] 5. Implement heat-aware pathfinding in src/core/path.ts and test hot-tile avoidance
+- [x] 5. Implement heat-aware pathfinding in src/core/path.ts and test hot-tile avoidance
 - [ ] 6. Implement turn loop and combat resolution in src/core/turn.ts and test deterministic outcomes
 - [ ] 7. Add src/core/index.ts public API and test init/step/renderState/dispose
 - [ ] 8. Build Canvas UI in src/ui/render.ts that only reads core state and test a smoke render
