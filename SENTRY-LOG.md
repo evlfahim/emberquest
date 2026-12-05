@@ -1,0 +1,1 @@
+- 2026-12-05 05:28 Step 1 done: Scaffolded Vite vanilla-ts project at repo root (emberquest/ subfolder flattened into project root), restored the original .gitignore, installed deps and vitest, added a smoke test, and verified `npm test -- --run` passes.
