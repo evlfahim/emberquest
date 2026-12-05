@@ -1,42 +1,61 @@
 # EmberQuest
 
-A seeded browser roguelike where every ember ignites and heats the map, forcing the player to reroute, gamble, and rethink the shortest path.
+A seeded browser roguelike where every ember ignites and heats the map — forcing you to reroute, gamble, and rethink the shortest path.
 
-## Quick start
+![EmberQuest desktop](docs/screenshots/desktop.png)
+
+![EmberQuest mobile](docs/screenshots/mobile.png)
+
+## Why EmberQuest?
+
+| | Generic turn-based roguelike | Pure dungeon crawler | EmberQuest |
+| --- | --- | --- | --- |
+| Obstacles | Static | Static | **Dynamic heat spreads every turn** |
+| Readability | Fog/walls only | Fog/walls only | **Heat map overlay + danger tinting** |
+| Risk/reward | Loot placement | Loot placement | **Hot zones hold better loot but cost HP/heat** |
+| Stack | Heavy engines | Heavy engines | **Dependency-free core, runs in the browser** |
+
+## Features
+
+- Procedural dungeon generation, deterministic from a seed
+- Ember ignition system that spreads heat to adjacent tiles and decays over time
+- Heat-aware pathfinding with rerouting prompts
+- Risk/reward heat-risk rooms: hotter zones, better loot, higher cost
+- Turn-based combat with heat-driven damage and stamina
+- Boss guarding the exit; loot and run loop
+- Save/load and replay-from-seed
+- Accessibility: keyboard-only play, colorblind-safe heat palette, reduced-motion mode
+
+## Install and run
+
+Requires Node.js (Vite 8 / Vitest 5). No runtime dependencies.
 
 ```bash
 npm install
 npm run dev      # start the dev server
-npm test         # run the Vitest suite (watch mode)
-npm test -- --run  # run tests once
 npm run build    # type-check + production build into dist/
 npm run preview  # preview the production build
 ```
 
-Requires Node.js (Vite 8 / Vitest 5). No paid services, no runtime dependencies.
+Open the printed URL (or `http://localhost:5173`). Use `?seed=1234` in the URL to pick a seed.
 
-## How to play
-
-- Explore a procedurally generated dungeon (deterministic from the seed).
-- Embers ignite and spread heat to adjacent tiles; heat decays over time.
-- Hot tiles are dangerous (heat damage) but hold better loot — a risk/reward trade-off.
-- Reach the exit to win; a boss guards the exit tile.
-- Heat-aware pathfinding suggests a safe route; follow it or gamble.
-
-### Controls
+## Controls
 
 | Key | Action |
 | --- | --- |
 | Arrow keys / WASD | Move |
 | Space / Enter / X | Wait (let heat spread) |
+| R | Re-seed a new run |
 
 Keyboard-only play is supported. A rerouting prompt appears when the heat-aware suggested path diverges from your last move.
 
-### Accessibility
+## Tests
 
-- Keyboard-only play (no mouse required).
-- Colorblind-safe heat palette (luminance-distinct) with an optional hatch overlay.
-- Reduced-motion mode: stable ember rendering and a HUD label, honoring `prefers-reduced-motion`.
+```bash
+npm test -- --run
+```
+
+The suite covers generation determinism, heat spread/decay, pathfinding, the turn loop, save/load round-trip, replay, and UI smoke rendering.
 
 ## Project layout
 
@@ -53,20 +72,12 @@ src/core/    Pure TypeScript game logic (no DOM/canvas imports)
 src/ui/      Canvas renderer and keyboard input (imports core via a small adapter)
 ```
 
-## Testing
-
-```bash
-npm test -- --run
-```
-
-The suite covers generation determinism, heat spread/decay, pathfinding, the turn loop, save/load round-trip, replay, and UI smoke rendering.
-
 ## Packaging `src/core` as a plugin
 
 `src/core` is pure TypeScript with no DOM/canvas imports. It exposes a small public API from `src/core/index.ts`:
 
 ```ts
-import { init, saveGame, loadGame, replay, replayRun } from './core';
+import { init } from './core';
 
 const handle = init(seed);          // GameHandle (state generated from seed)
 handle.step('up');                  // or { dx, dy }; -> TurnResult
