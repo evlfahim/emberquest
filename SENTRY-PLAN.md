@@ -39,5 +39,5 @@ Keep src/core pure TypeScript with no DOM/canvas imports; UI imports core via a 
 - [x] 10. Add run loop, loot, boss, and heat-risk rooms in src/core/run.ts with tests
 - [x] 11. Add save/load and replay-from-seed in src/core/save.ts and test round-trip
 - [x] 12. Add heat overlay, colorblind palette, and reduced-motion mode in src/ui/render.ts
-- [ ] 13. Run full test suite and production build: npm test -- --run && npm run build
+- [x] 13. Run full test suite and production build: npm test -- --run && npm run build
 - [ ] 14. Write README.md with how to run locally, how to test, controls, and how to package src/core as a plugin
