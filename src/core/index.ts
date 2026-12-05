@@ -111,3 +111,5 @@ export { spreadHeat, decayHeat, advanceHeat, ignite, heatAt, MAX_HEAT } from './
 export { findPath, pathToExit, bestMove } from './path';
 export { step as turnStep, emberFlareDamage, HEAT_DAMAGE_THRESHOLD } from './turn';
 export type { GameState, Tile, Ember, Player, TileType, GameStatus } from './types';
+export { saveGame, loadGame, saveToString, loadFromString, replay, replayRun } from './save';
+export type { SaveData } from './save';
