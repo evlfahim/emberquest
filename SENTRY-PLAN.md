@@ -35,7 +35,7 @@ Keep src/core pure TypeScript with no DOM/canvas imports; UI imports core via a 
 - [x] 6. Implement turn loop and combat resolution in src/core/turn.ts and test deterministic outcomes
 - [x] 7. Add src/core/index.ts public API and test init/step/renderState/dispose
 - [x] 8. Build Canvas UI in src/ui/render.ts that only reads core state and test a smoke render
-- [ ] 9. Add keyboard input and rerouting prompts in src/ui/input.ts and test command mapping
+- [x] 9. Add keyboard input and rerouting prompts in src/ui/input.ts and test command mapping
 - [ ] 10. Add run loop, loot, boss, and heat-risk rooms in src/core/run.ts with tests
 - [ ] 11. Add save/load and replay-from-seed in src/core/save.ts and test round-trip
 - [ ] 12. Add heat overlay, colorblind palette, and reduced-motion mode in src/ui/render.ts
